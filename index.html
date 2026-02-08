@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Nikita ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+      color: #5a1a2f;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2em;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 1.1em;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .next {
+      background: #fff;
+      color: #c2185b;
+    }
+
+    .yes {
+      background: #c2185b;
+      color: white;
+    }
+
+    .no {
+      background: #fff;
+      color: #c2185b;
+      position: relative;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    iframe {
+      width: 100%;
+      max-width: 560px;
+      height: 315px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      margin-top: 20px;
+    }
+
+    .confetti {
+      font-size: 3em;
+      animation: float 2s infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen 1 -->
+  <div class="screen active">
+    <h1>Hey Nikita ❤️</h1>
+    <p>
+      I want to take you somewhere for a moment.<br>
+      Somewhere made of memories, warmth, and everything that made my heart choose you.
+    </p>
+    <button class="next" onclick="goNext()">Take me there ✨</button>
+  </div>
+
+  <!-- Screen 2 -->
+  <div class="screen">
+    <p>
+      Somewhere between your smile and your laugh,<br>
+      I realized how effortlessly you became important to me.<br><br>
+      And somehow, without trying, you stayed.
+    </p>
+    <button class="next" onclick="goNext()">Next 💕</button>
+  </div>
+
+  <!-- Screen 3 -->
+  <div class="screen">
+    <p>
+      You turned ordinary days into my favorite memories.<br><br>
+      You became my calm, my chaos, and the place I feel most at home.
+    </p>
+    <button class="next" onclick="goNext()">One more 🥰</button>
+  </div>
+
+  <!-- Screen 4 -->
+  <div class="screen">
+    <p>
+      Before I ask you anything…<br>
+      I want you to watch this.
+    </p>
+
+    <p style="font-size:1em; opacity:0.9;">
+      Tap play — I mean every second of this ❤️
+    </p>
+
+    <iframe
+      src="https://www.youtube.com/embed/Ysw_m-1gg6U?rel=0&modestbranding=1"
+      title="For Nikita"
+      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+
+    <button class="next" onclick="goNext()">Continue ❤️</button>
+  </div>
+
+  <!-- Screen 5 -->
+  <div class="screen" id="question">
+    <h1>So Nikita…</h1>
+    <p>
+      Will you be my Valentine?<br>
+      Today. Tomorrow. Always.
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClicked()">YES 💖</button>
+      <button class="no" id="noBtn" onclick="noClicked()">NO 🙈</button>
+    </div>
+  </div>
+
+  <!-- Screen 6 -->
+  <div class="screen" id="final">
+    <div class="confetti">🎉💖🎉</div>
+    <h1>She said YES 💍</h1>
+    <p>
+      Happy Valentine’s Day, my love.<br>
+      I choose you. Always.
+    </p>
+  </div>
+
+<script>
+  let current = 0;
+  const screens = document.querySelectorAll('.screen');
+  let noCount = 0;
+
+  function goNext() {
+    screens[current].classList.remove('active');
+    current++;
+    screens[current].classList.add('active');
+  }
+
+  function noClicked() {
+    noCount++;
+    const text = document.querySelector('#question p');
+    const noBtn = document.getElementById('noBtn');
+
+    if (noCount === 1) {
+      text.innerHTML = "Are you sure? Because my heart already knows the answer 💘";
+    } 
+    else if (noCount === 2) {
+      text.innerHTML = "I’d still choose you — even if I had to ask a thousand times.";
+      noBtn.style.transform = "scale(0.9)";
+    } 
+    else if (noCount === 3) {
+      text.innerHTML = "Hey… don’t run from love 😌";
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * 60 + "%";
+      noBtn.style.top = Math.random() * 60 + "%";
+    } 
+    else {
+      noBtn.style.display = "none";
+      text.innerHTML = "Okay… I’ll stop asking.<br><br>Because my forever already chose you ❤️";
+    }
+  }
+
+  function yesClicked() {
+    screens[current].classList.remove('active');
+    document.getElementById('final').classList.add('active');
+  }
+</script>
+
+</body>
+</html>
